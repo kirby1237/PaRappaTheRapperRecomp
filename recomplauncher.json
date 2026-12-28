@@ -1,0 +1,313 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "repo": "Kirby1237/PaRappaTheRapperRecomp",
+  "inputs": [
+    {
+      "id": "game",
+      "label": "Your PaRappa the Rapper USA disc (SCUS-94183): .cue with its .bin, or .chd or .iso",
+      "formats": [
+        {
+          "type": "file",
+          "extensions": [
+            "cue",
+            "bin",
+            "chd",
+            "iso"
+          ]
+        }
+      ],
+      "check": {
+        "ids": [
+          "SCUS-94183"
+        ]
+      },
+      "dumps": [
+        {
+          "name": "USA",
+          "size": 727718208,
+          "crc32": "d94ea30c"
+        }
+      ]
+    }
+  ],
+  "start": {
+    "program": [
+      "PaRappaTheRapper_Recompiled.exe",
+      "PaRappaTheRapper_Recompiled"
+    ],
+    "args": [
+      "--no-launcher",
+      "--disc",
+      "{input:game}"
+    ],
+    "opens": "game"
+  },
+  "config": [
+    {
+      "id": "main",
+      "format": "toml",
+      "file": [
+        {
+          "path": "{install}/settings.toml"
+        }
+      ],
+      "ensure": {
+        "controller/p1_device": "\"auto\""
+      }
+    }
+  ],
+  "settings": [
+    {
+      "id": "resolution",
+      "label": "Internal Resolution",
+      "help": "The resolution the 3D graphics are drawn at.",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "Native",
+          "set": {
+            "video/internal_resolution": "\"native\""
+          }
+        },
+        {
+          "label": "720p",
+          "set": {
+            "video/internal_resolution": "\"720p\""
+          }
+        },
+        {
+          "label": "1080p",
+          "set": {
+            "video/internal_resolution": "\"1080p\""
+          }
+        },
+        {
+          "label": "1440p",
+          "set": {
+            "video/internal_resolution": "\"1440p\""
+          }
+        },
+        {
+          "label": "4K",
+          "set": {
+            "video/internal_resolution": "\"4k\""
+          }
+        }
+      ],
+      "defaults": {
+        "video/internal_resolution": "\"1080p\""
+      }
+    },
+    {
+      "id": "fullscreen",
+      "label": "Window Mode",
+      "help": "Play in a window or full screen.",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "Windowed",
+          "set": {
+            "video/fullscreen": "0"
+          }
+        },
+        {
+          "label": "Borderless",
+          "set": {
+            "video/fullscreen": "1"
+          }
+        },
+        {
+          "label": "Exclusive",
+          "set": {
+            "video/fullscreen": "2"
+          }
+        }
+      ],
+      "defaults": {
+        "video/fullscreen": "0"
+      }
+    },
+    {
+      "id": "vsync",
+      "label": "V-Sync",
+      "help": "Reduces screen tearing; turning it off can lower input delay.",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "On",
+          "set": {
+            "video/vsync": "\"on\""
+          }
+        },
+        {
+          "label": "Adaptive",
+          "set": {
+            "video/vsync": "\"adaptive\""
+          }
+        },
+        {
+          "label": "Off",
+          "set": {
+            "video/vsync": "\"off\""
+          }
+        }
+      ],
+      "defaults": {
+        "video/vsync": "\"on\""
+      }
+    },
+    {
+      "id": "antialiasing",
+      "label": "Smooth Scaling",
+      "help": "Smooths the picture when it's scaled to your window.",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "On",
+          "set": {
+            "video/antialiasing": "true"
+          }
+        },
+        {
+          "label": "Off",
+          "set": {
+            "video/antialiasing": "false"
+          }
+        }
+      ],
+      "defaults": {
+        "video/antialiasing": "true"
+      }
+    },
+    {
+      "id": "texture_filter",
+      "label": "Texture Filtering",
+      "help": "Sharp original pixels or smoothed textures.",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "Sharp",
+          "set": {
+            "video/texture_filtering": "\"nearest\""
+          }
+        },
+        {
+          "label": "Smooth",
+          "set": {
+            "video/texture_filtering": "\"bilinear\""
+          }
+        }
+      ],
+      "defaults": {
+        "video/texture_filtering": "\"nearest\""
+      }
+    },
+    {
+      "id": "screen",
+      "label": "Screen Look",
+      "help": "Optional TV-style filter.",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "video/crt_filter": "\"raw\""
+          }
+        },
+        {
+          "label": "CRT",
+          "set": {
+            "video/crt_filter": "\"crt\""
+          }
+        },
+        {
+          "label": "Composite",
+          "set": {
+            "video/crt_filter": "\"composite\""
+          }
+        },
+        {
+          "label": "Trinitron",
+          "set": {
+            "video/crt_filter": "\"trinitron\""
+          }
+        }
+      ],
+      "defaults": {
+        "video/crt_filter": "\"raw\""
+      }
+    },
+    {
+      "id": "scanlines",
+      "label": "Scanlines",
+      "help": "Adds dark lines like an old TV.",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "On",
+          "set": {
+            "video/scanlines": "true"
+          }
+        },
+        {
+          "label": "Off",
+          "set": {
+            "video/scanlines": "false"
+          }
+        }
+      ],
+      "defaults": {
+        "video/scanlines": "false"
+      }
+    },
+    {
+      "id": "menu",
+      "label": "Show Game Menu On Play",
+      "group": "Mods",
+      "help": "Opens the game's own menu first, for Rhythm Timing Assist and Widescreen options.",
+      "in": "args",
+      "choices": [
+        {
+          "label": "Off",
+          "args": []
+        },
+        {
+          "label": "On",
+          "args": [
+            "--launcher"
+          ]
+        }
+      ]
+    }
+  ],
+  "saves": [
+    "{install}/saves",
+    "{install}/settings.toml",
+    "{install}/mods/state.toml"
+  ],
+  "folders": {
+    "saves": [
+      {
+        "path": "{install}/saves"
+      }
+    ],
+    "mods": [
+      {
+        "path": "{install}/mods/installed"
+      }
+    ]
+  },
+  "actions": [
+    {
+      "id": "mods",
+      "label": "Open Mods Folder",
+      "open": "mods"
+    }
+  ],
+  "system": {
+    "linux": {
+      "glibc": "2.38"
+    }
+  }
+}
