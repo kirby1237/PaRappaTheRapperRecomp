@@ -583,7 +583,6 @@ jobs:
           ls -la dist/
 
       - name: Verify zip contents
-        shell: bash
         run: |
           set -euo pipefail
           # Assert the artifact, not the intent: every rule below was once
