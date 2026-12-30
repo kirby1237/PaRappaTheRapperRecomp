@@ -74,6 +74,12 @@ add_custom_command(TARGET psx-runtime POST_BUILD
     VERBATIM)
 
 target_sources(psx-runtime PRIVATE src/parappa_widescreen.c)
+target_sources(psx-runtime PRIVATE
+    src/parappa_remix.cpp
+    src/at3/atrac.cpp src/at3/atrac3.cpp src/at3/compat.cpp
+    src/at3/fft.cpp src/at3/get_bits.cpp src/at3/mem.cpp)
+set_source_files_properties("${PSXRECOMP_ROOT}/runtime/src/iso_reader_c.cpp"
+    PROPERTIES COMPILE_DEFINITIONS "mod_runtime_patch_disc_sector=parappa_patch_disc_sector")
 
 # Stage runtime configs next to the exe for direct build/ launches. Only copy
 # files that exist — never fail POST_BUILD when game_options.toml is absent.
