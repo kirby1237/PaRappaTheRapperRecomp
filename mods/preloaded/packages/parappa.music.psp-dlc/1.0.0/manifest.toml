@@ -1,0 +1,61 @@
+format_version = 7
+id = "parappa.music.psp-dlc"
+version = "1.0.0"
+name = "PSP Remixes"
+author = "kirby1237"
+description = "Play the PSP version's downloadable remixes, using your own PSP files."
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "SCUS-94183"
+
+[[feature]]
+id = "remixes"
+name = "PSP Remixes"
+description = "Choose your PSP game and your DLC folder below, then press Play. Stages 1 to 5. Starting the game takes a little longer while it converts. Experimental."
+group = "Audio"
+channel = "experimental"
+default_enabled = false
+
+[[option]]
+feature = "remixes"
+id = "stage1"
+label = "Stage 1 remix"
+type = "choice"
+default = "1"
+
+[[option.choice]]
+value = "1"
+label = "Remix 1"
+[[option.choice]]
+value = "2"
+label = "Remix 2"
+[[option.choice]]
+value = "3"
+label = "Remix 3"
+[[option.choice]]
+value = "4"
+label = "Remix 4"
+
+[[resource]]
+feature = "remixes"
+id = "psp_game"
+label = "Your PSP PaRappa game (.iso)"
+description = "The PSP version of the game. The teachers' voices are read from it."
+format = "file"
+file_patterns = "*.iso"
+file_description = "PSP game image"
+required = false
+
+[[resource]]
+feature = "remixes"
+id = "psp_dlc"
+label = "Your PSP DLC folder (UCUS98702MUSIC)"
+description = "The folder with the ST1VER01.BIN to ST5VER01.BIN remix files."
+format = "directory"
+required = false
+
+[[plugin]]
+feature = "remixes"
+id = "parappa.psp-remixes"
